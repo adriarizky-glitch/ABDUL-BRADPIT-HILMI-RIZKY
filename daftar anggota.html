@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Anggota Tim Naruto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff8c00, #1a1a1a);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 5px #000;
+    }
+
+    .anggota-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .anggota {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 12px;
+      padding: 20px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s;
+    }
+
+    .anggota:hover {
+      transform: translateY(-5px);
+    }
+
+    .foto {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 3px solid #fff;
+      object-fit: cover;
+      background-color: #fff;
+    }
+
+    .nama {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .role {
+      font-size: 14px;
+      color: #ffcc80;
+      margin-bottom: 10px;
+    }
+
+    .deskripsi {
+      font-size: 13px;
+      line-height: 1.4;
+      color: #f1f1f1;
+    }
+    
+    #bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.5); /* biar tulisan tetap terbaca */
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Live Wallpaper -->
+  <video autoplay loop muted playsinline id="bg-video">
+    <source src="konoha.mp4" type="video/mp4">
+  </video>
+
+  <h1>Daftar Anggota Kelompok</h1>
+
+  <div class="anggota-container">
+    <div class="anggota">
+      <img class="foto" src="naruto.jpg" alt="Naruto">
+      <div class="nama">Adria Rizky</div>
+      <div class="role">Teknik Informatika</div>
+    </div>
+
+    <div class="anggota">
+      <img class="foto" src="sasuke.jpg" alt="Sasuke">
+      <div class="nama">Abdul Syukur Havid</div>
+      <div class="role">Teknik Informatika</div>
+    </div>
+
+    <div class="anggota">
+      <img class="foto" src="madara.jpg" alt="madara">
+      <div class="nama">Muhammad Hilmi</div>
+      <div class="role">Teknik Informatika</div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+

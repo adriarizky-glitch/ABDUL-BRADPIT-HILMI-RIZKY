@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Taichan Online</title>
+  <link rel="stylesheet" href="style form.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #020202;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 40px;
+    }
+
+    form {
+      max-width: 350px;
+      margin: auto;
+      background: rgb(19, 18, 18);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #fff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 6px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 10px;
+      width: 100%;
+      cursor: pointer;
+      background-color: #ff6b35;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #e65a28;
+    }
+
+    /* Popup konfirmasi */
+    #popup {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 999;
+    }
+
+    #popup-box {
+      background: #fff;
+      color: #000;
+      padding: 20px 25px;
+      border-radius: 10px;
+      text-align: left;
+      width: 300px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    #popup-box button {
+      background-color: #ff6b35;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    #popup-box button:hover {
+      background-color: #e65a28;
+    }
+
+    /* ✅ Popup Terima Kasih */
+    #thankyou-popup {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 1000;
+    }
+
+    #thankyou-box {
+      background: #fff;
+      color: #000;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* Tombol Customer Service melayang */
+    .cs-floating {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #eff0f0;
+      color: rgb(16, 16, 16);
+      padding: 12px 16px;
+      border-radius: 50px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      text-decoration: none;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .cs-floating:hover {
+      background-color: #1da955;
+      transform: scale(1.05);
+    }
+
+    .cs-floating img {
+      width: 30px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h2>Pemesanan Taichan Online</h2>
+
+  <form onsubmit="handleSubmit(event)">
+    <label for="menu">Menu Taichan</label>
+    <select id="menu" required>
+      <option value="">-- Pilih Menu --</option>
+      <option value="Taichan Original">Taichan Original</option>
+      <option value="Taichan Mozarela">Taichan Mozarela</option>
+      <option value="Taichan + Kulit Original">Taichan + Kulit Original</option>
+      <option value="Taichan + Kulit Mozarela">Taichan + Kulit Mozarela</option>
+    </select>
+
+    <label for="jumlah">Jumlah Pesanan</label>
+    <input type="number" id="jumlah" min="1" placeholder="Contoh: 5" required>
+
+    <label for="lontong">Jumlah Lontong</label>
+    <input type="number" id="lontong" min="0" placeholder="Contoh: 2">
+
+    <label for="alamat">Alamat Pemesan</label>
+    <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap" required></textarea>
+
+    <button type="submit">Pesan Sekarang</button>
+  </form>
+
+  <!-- Popup Konfirmasi -->
+  <div id="popup">
+    <div id="popup-box">
+      <h3>Konfirmasi Pesanan</h3>
+      <p><strong>Menu:</strong> <span id="outMenu"></span></p>
+      <p><strong>Jumlah Pesanan:</strong> <span id="outJumlah"></span></p>
+      <p><strong>Jumlah Lontong:</strong> <span id="outLontong"></span></p>
+      <p><strong>Alamat:</strong> <span id="outAlamat"></span></p>
+      <button onclick="confirmOrder()">Pesan Sekarang</button>
+    </div>
+  </div>
+
+  <!-- ✅ Popup Terima Kasih -->
+  <div id="thankyou-popup">
+    <div id="thankyou-box">
+      <h3>Terima Kasih!</h3>
+      <p>Pesanan kamu sudah diterima 🎉</p>
+    </div>
+  </div>
+
+  <!-- Tombol Customer Service Melayang -->
+  <a class="cs-floating" href="https://wa.me/6281234567890" target="_blank">
+    <img src="WhatsApp-Chat-Button.png" alt="customer service">
+    Hubungi CS
+  </a>
+
+<script>
+function handleSubmit(event) {
+  event.preventDefault();
+
+  document.getElementById("outMenu").innerText = document.getElementById("menu").value;
+  document.getElementById("outJumlah").innerText = document.getElementById("jumlah").value;
+  document.getElementById("outLontong").innerText = document.getElementById("lontong").value || "0";
+  document.getElementById("outAlamat").innerText = document.getElementById("alamat").value;
+
+  document.getElementById("popup").style.display = "flex";
+}
+
+function confirmOrder() {
+  // Tutup popup konfirmasi
+  document.getElementById("popup").style.display = "none";
+
+  // Tampilkan popup terima kasih
+  const thankPopup = document.getElementById("thankyou-popup");
+  thankPopup.style.display = "flex";
+
+  // Tutup otomatis setelah 3 detik
+  setTimeout(() => {
+    thankPopup.style.display = "none";
+  }, 3000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* === RESET DASAR === */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* === BACKGROUND GAMBAR SENDIRI === */
+body {
+  background: url('taichan-gelap.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #080808;
+  margin: 0;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === LAPISAN GELAP SUPAYA TEKS TERLIHAT JELAS === */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* === JUDUL === */
+h2 {
+  text-align: center;
+  color: #93c5fd;
+  margin-bottom: 24px;
+  text-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+/* === FORM === */
+form {
+  background-color: rgba(30, 41, 59, 0.9);
+  padding: 24px;
+  border-radius: 1rem;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  max-width: 400px;
+  width: 100%;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+}
+
+form:hover {
+  box-shadow: 0 0 35px rgba(59, 130, 246, 0.3);
+  transform: translateY(-3px);
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #334155;
+  border-radius: 0.5rem;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
+  outline: none;
+}
+
+/* === TOMBOL === */
+button {
+  margin-top: 16px;
+  padding: 10px 14px;
+  width: 100%;
+  border: none;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #2563eb, #0891b2);
+  transform: scale(1.03);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 400px) {
+  form {
+    padding: 16px;
+  }
+}
+
